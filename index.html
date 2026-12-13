@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>اختبار الميكروبيولوجي — المستوى الثاني</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7f6;
+        --surface: #ffffff;
+        --surface-2: #eef4f2;
+        --ink: #14201d;
+        --ink-soft: #4c5f5a;
+        --line: #d8e2de;
+        --accent: #0b7a5c;
+        --accent-strong: #065c44;
+        --accent-soft: #e2f2ec;
+        --accent-ink: #ffffff;
+        --warn-bg: #fdf3e3;
+        --warn-ink: #7a4d05;
+        --warn-line: #ecd9ae;
+        --danger: #b3352c;
+        --shadow: 0 10px 30px rgba(10, 50, 40, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1513;
+          --surface: #16211e;
+          --surface-2: #1c2a26;
+          --ink: #e8f0ed;
+          --ink-soft: #9db3ac;
+          --line: #2b3d37;
+          --accent: #2fbb8f;
+          --accent-strong: #5fd3ab;
+          --accent-soft: #17382d;
+          --accent-ink: #06231a;
+          --warn-bg: #33270f;
+          --warn-ink: #f0cd8a;
+          --warn-line: #57451c;
+          --danger: #ff8a7d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, textarea { font: inherit; }
+      button { cursor: pointer; }
+      bdi { unicode-bidi: isolate; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Start screen ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--accent-strong);
+        color: #fff;
+        border-radius: 26px;
+        padding: 38px 26px 30px;
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: #0f4d39; }
+      }
+      .hero svg.dishes { position: absolute; inset-inline-end: -30px; top: -30px; opacity: 0.16; pointer-events: none; }
+      .hero .flask {
+        width: 58px; height: 58px; border-radius: 16px;
+        background: rgba(255,255,255,0.14);
+        display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.35; }
+      .hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 1.02rem; max-width: 46ch; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .chip {
+        background: rgba(255,255,255,0.14); color: #fff;
+        border: 1px solid rgba(255,255,255,0.25);
+        padding: 5px 13px; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 24px 22px; margin-top: 18px;
+      }
+      .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+      .card p.hint { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
+      label.field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+      input[type="text"] {
+        width: 100%; min-height: 52px; padding: 10px 14px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); font-size: 1.05rem;
+      }
+      input[type="text"]:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .field-error { color: var(--danger); font-size: 0.92rem; margin-top: 8px; font-weight: 500; }
+      .btn {
+        border: 0; border-radius: 12px; font-weight: 600;
+        min-height: 50px; padding: 10px 22px; font-size: 1.02rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; margin-top: 18px; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: var(--accent); filter: brightness(1.1); } }
+      .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-top {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg); padding: 12px 0 10px;
+      }
+      .quiz-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .quiz-meta .now { font-weight: 700; font-size: 1.05rem; }
+      .quiz-meta .done-count { color: var(--ink-soft); font-size: 0.93rem; font-weight: 500; }
+      .progress { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+      .progress > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; width: 0%; }
+      @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+      .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 20px; margin-top: 8px; }
+      .q-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .tag { font-size: 0.83rem; font-weight: 600; padding: 3px 11px; border-radius: 999px; }
+      .tag-type { background: var(--accent-soft); color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .tag-type { color: var(--accent-strong); } }
+      .tag-topic { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .q-text { font-size: 1.18rem; font-weight: 600; line-height: 1.9; margin: 0 0 20px; overflow-wrap: break-word; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; align-items: center; gap: 12px; text-align: start;
+        width: 100%; min-height: 56px; padding: 12px 14px;
+        background: var(--surface); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 14px;
+        font-size: 1.03rem; line-height: 1.7;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option .letter {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        display: grid; place-items: center; font-weight: 700; font-size: 0.98rem;
+      }
+      .option.selected { border-color: var(--accent); background: var(--accent-soft); }
+      .option.selected .letter { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      textarea {
+        width: 100%; min-height: 170px; resize: vertical;
+        padding: 14px; border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--surface); color: var(--ink); font-size: 1.03rem; line-height: 1.8;
+      }
+      textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .essay-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 8px; }
+      .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+      .nav-row .btn { flex: 1; }
+      .nav-row .btn-primary { margin-top: 0; width: auto; }
+      .tools-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+      .tools-row .btn { flex: 1; min-height: 48px; }
+      .btn-submit { background: var(--accent-strong); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-submit { background: var(--accent); color: var(--accent-ink); } }
+      .grid-panel { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .grid-panel h3 { margin: 0 0 4px; font-size: 1rem; }
+      .grid-panel p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.9rem; }
+      .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+      .qgrid button {
+        min-height: 46px; border-radius: 11px; font-weight: 600; font-size: 0.98rem;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft);
+      }
+      .qgrid button.answered { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .qgrid button.current { border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .qgrid button.answered.current { color: var(--accent-ink); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+      /* ---------- Modal ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 50; background: rgba(6, 20, 16, 0.55);
+        display: grid; place-items: end center; padding: 14px;
+      }
+      @media (min-width: 640px) { .overlay { place-items: center; } }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 20px;
+        padding: 24px 22px; max-width: 480px; width: 100%; box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+      }
+      .modal h3 { margin: 0 0 8px; font-size: 1.15rem; }
+      .modal p { margin: 0 0 18px; color: var(--ink-soft); }
+      .modal .warn-box {
+        background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+        border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; font-weight: 500;
+      }
+      .modal .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; margin-top: 0; width: auto; }
+
+      /* ---------- Done / error ---------- */
+      .done-card { text-align: center; padding: 48px 24px; }
+      .done-icon {
+        width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%;
+        background: var(--accent-soft); display: grid; place-items: center;
+      }
+      .done-card h2 { margin: 0 0 10px; font-size: 1.5rem; }
+      .done-card p { margin: 0; color: var(--ink-soft); }
+      .done-card .who { margin-top: 14px; font-weight: 600; color: var(--ink); }
+      .error-box {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+        border-radius: var(--radius); padding: 20px 22px; margin-top: 18px; text-align: center;
+      }
+      .error-box .btn { margin-top: 14px; }
+      .spinner {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 3px solid rgba(255,255,255,0.35); border-top-color: currentColor;
+        animation: spin 0.8s linear infinite; display: inline-block;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ======== Start screen ======== -->
+      <section id="view-start">
+        <div class="hero">
+          <svg class="dishes" width="260" height="260" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+            <circle cx="200" cy="50" r="52" stroke="#fff" stroke-width="2"/>
+            <circle cx="200" cy="50" r="10" fill="#fff"/>
+            <circle cx="182" cy="38" r="6" fill="#fff"/>
+            <circle cx="216" cy="66" r="7" fill="#fff"/>
+            <circle cx="60" cy="180" r="70" stroke="#fff" stroke-width="2"/>
+            <circle cx="42" cy="162" r="9" fill="#fff"/>
+            <circle cx="84" cy="196" r="6" fill="#fff"/>
+            <circle cx="60" cy="180" r="5" fill="#fff"/>
+            <circle cx="215" cy="205" r="34" stroke="#fff" stroke-width="2"/>
+            <circle cx="215" cy="205" r="6" fill="#fff"/>
+          </svg>
+          <div class="flask" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/>
+              <path d="M8.5 2h7"/>
+              <path d="M7 15h10"/>
+            </svg>
+          </div>
+          <h1>أهلاً بيكي يا دعاء 👋</h1>
+          <p>اختبار الميكروبيولوجي — المستوى الثاني، والأصعب المرة دي. جبتي <bdi>28</bdi> من <bdi>32</bdi> في المستوى الأول… جاهزة للمستوى الثاني؟ جاوبي على كل الأسئلة ثم اضغطي «تسليم الاختبار».</p>
+          <div class="chips">
+            <span class="chip"><bdi>40</bdi> سؤال</span>
+            <span class="chip"><bdi>24</bdi> اختيار من متعدد</span>
+            <span class="chip"><bdi>8</bdi> صح / خطأ</span>
+            <span class="chip"><bdi>8</bdi> مقالي</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>قبل ما تبدأ</h2>
+          <p class="hint">تقدر تتنقل بين الأسئلة بحرية وترجع تعدّل أي إجابة قبل التسليم.</p>
+          <form id="start-form" novalidate>
+            <label class="field-label" for="student-name">الاسم بالكامل</label>
+            <input type="text" id="student-name" name="student-name" autocomplete="name" value="Doaa Hussien" placeholder="اكتب اسمك بالكامل" />
+            <p class="field-error" id="name-error" hidden>من فضلك اكتب الاسم بالكامل قبل بدء الاختبار.</p>
+            <button type="submit" class="btn btn-primary">ابدأ الاختبار</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ======== Quiz screen ======== -->
+      <section id="view-quiz" hidden>
+        <div class="quiz-top">
+          <div class="quiz-meta">
+            <span class="now" id="q-counter">السؤال 1 من 40</span>
+            <span class="done-count" id="answered-count">تمت الإجابة عن 0 من 40</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="تقدم الإجابة" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="qcard" id="qcard" aria-live="polite"></article>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-ghost" id="btn-prev">السابق</button>
+          <button type="button" class="btn btn-primary" id="btn-next">التالي</button>
+        </div>
+        <div class="tools-row">
+          <button type="button" class="btn btn-ghost" id="btn-grid" aria-expanded="false">كل الأسئلة</button>
+          <button type="button" class="btn btn-submit" id="btn-submit">تسليم الاختبار</button>
+        </div>
+
+        <div class="grid-panel" id="grid-panel" hidden>
+          <h3>التنقل بين الأسئلة</h3>
+          <p>الأرقام الخضراء أسئلة جاوبت عليها. اضغط أي رقم للانتقال إليه.</p>
+          <div class="qgrid" id="qgrid"></div>
+        </div>
+
+        <div class="error-box" id="send-error" hidden>
+          <strong>حدثت مشكلة أثناء الإرسال.</strong>
+          <p style="margin:6px 0 0">إجاباتك محفوظة على هذه الصفحة ولم تُفقد. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+          <button type="button" class="btn btn-primary" id="btn-retry" style="width:auto">إعادة المحاولة</button>
+        </div>
+      </section>
+
+      <!-- ======== Thank-you screen ======== -->
+      <section id="view-done" hidden>
+        <div class="card done-card">
+          <div class="done-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <h2>تم استلام إجاباتك بنجاح</h2>
+          <p>شكرًا لك، وصلت إجاباتك وتم تسجيلها.</p>
+          <p class="who" id="done-name"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== Submit confirmation modal ======== -->
+    <div class="overlay" id="confirm-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">تسليم الاختبار؟</h3>
+        <div class="warn-box" id="confirm-warn" hidden></div>
+        <p id="confirm-text">بعد التسليم لن تتمكن من تعديل إجاباتك.</p>
+        <div class="row">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-back">رجوع للإكمال</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-send">تأكيد التسليم</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== إعدادات إرسال النتائج =====
+      const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEp6D1jJRSDwll7p2q9tdowu2rB3BokSP7qZF1bIZAKq893g/formResponse";
+      const ENTRY_NAME = "entry.43538187";
+      const ENTRY_ANSWERS = "entry.1999581325";
+      // =================================================================
+
+      const TYPE_LABEL = { mcq: "اختيار من متعدد", tf: "صح/خطأ", essay: "مقالي" };
+      const LETTERS = ["أ", "ب", "ج", "د"];
+
+      const QUESTIONS = [
+        { n: 1, type: "mcq", topic: "التعقيم بالحرارة", q: "التعقيم هو التخلص التام من جميع صور الحياة للكائنات الدقيقة سواء بـ:", options: ["التبريد أو التجفيف", "الإبادة أو الإزالة", "التخزين أو النقل", "الإضاءة أو الظلام"], correct: "الإبادة أو الإزالة" },
+        { n: 2, type: "tf", topic: "التعقيم بالحرارة", q: "تصل درجة حرارة اللهب المباشر إلى 1560 م° وحيز التعقيم 15 سم.", options: ["صح", "خطأ"], correct: "صح" },
+        { n: 3, type: "tf", topic: "التعقيم بالحرارة", q: "عند زيادة الضغط والحرارة في الأوتوكلاف يزيد الوقت المستغرق في التعقيم.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 4, type: "mcq", topic: "التعقيم بالإشعاع والمواد الكيميائية والترشيح + البيئات الغذائية", q: "العلاقة بين الطول الموجي والطاقة المنبعثة في التعقيم بالإشعاع:", options: ["طردية", "عكسية", "لا توجد علاقة", "ثابتة"], correct: "عكسية" },
+        { n: 5, type: "essay", topic: "التعقيم بالحرارة", q: "قارن بين المواد التي تعقم بالأوتوكلاف والمواد التي تعقم بجهاز أرنولد من حيث تأثرها بحرارة أعلى من 100 م°.", model: "الأوتوكلاف: مواد لا تتغير خواصها الطبيعية والكيميائية عند تعرضها لدرجة حرارة أعلى من 100 م°. أرنولد: مواد تتغير خواصها الطبيعية والكيميائية عند تعرضها لدرجات حرارة أعلى من 100 م°، والبيئات المحتوية على لبن - سكر - جيلاتين." },
+        { n: 6, type: "mcq", topic: "التعقيم بالإشعاع والمواد الكيميائية والترشيح + البيئات الغذائية", q: "يضاف الكلوروفورم أو الفورمالدهيد إلى الدم بنسبة:", options: ["5%", "0.25%", "2%", "15%"], correct: "0.25%" },
+        { n: 7, type: "mcq", topic: "التعقيم بالإشعاع والمواد الكيميائية والترشيح + البيئات الغذائية", q: "قطر الخلايا الميكروبية يتراوح بين:", options: ["0.45-0.5 μ", "1.5-2 μ", "25-27 μ", "5-10 μ"], correct: "0.45-0.5 μ" },
+        { n: 8, type: "tf", topic: "التعقيم بالإشعاع والمواد الكيميائية والترشيح + البيئات الغذائية", q: "اختبار كفاءة تعقيم البيئات المعقمة بالحرارة يتم بتحضين البيئة على 57°م لمدة يومان.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 9, type: "essay", topic: "التعقيم بالإشعاع والمواد الكيميائية والترشيح + البيئات الغذائية", q: "اذكر شروط مادة التغطية (القطن غير الماص) للأدوات المعقمة.", model: "1) يسمح بمرور البخار والهواء الساخن اللازمين للتعقيم. 2) يسمح بمرور الأكسجين اللازم لتنمية الميكروبات. 3) يحجز الميكروبات الخارجية ويمنع دخولها." },
+        { n: 10, type: "mcq", topic: "البيئات السائلة والصلبة وتقسيمها والمزارع والتلقيح والتحضين", q: "كمية الجيلاتين في بيئة الجيلاتين المغذي:", options: ["15-20 جرام", "5-10 جرام", "150-200 جرام", "3 جرام"], correct: "150-200 جرام" },
+        { n: 11, type: "mcq", topic: "البيئات السائلة والصلبة وتقسيمها والمزارع والتلقيح والتحضين", q: "بيئة سترات الصوديوم مثال على البيئات:", options: ["المفرقة", "الاختيارية (Selective)", "الإكثار (Enrichment media)", "الطبيعية"], correct: "الاختيارية (Selective)" },
+        { n: 12, type: "essay", topic: "البيئات السائلة والصلبة وتقسيمها والمزارع والتلقيح والتحضين", q: "اذكر أنواع المزارع الصلبة كما وردت في صفحة 15.", model: "مزارع مائلة (Slope cultures / Slants)، مزارع عميقة صلبة (Stab or deep cultures)، مزارع مهتزة (Shake cultures)، مزارع أطباق (Plate cultures)." },
+        { n: 13, type: "mcq", topic: "حفظ المزارع وأشكال البكتيريا والفطر + الميكروسكوب", q: "سيرم الدم يتم تعقيمه بـ:", options: ["المواد الكيميائية", "الأوتوكلاف", "الترشيح (عملية الإزالة)", "الهواء الساخن"], correct: "الترشيح (عملية الإزالة)" },
+        { n: 14, type: "mcq", topic: "حفظ المزارع وأشكال البكتيريا والفطر + الميكروسكوب", q: "أي بيئة من التالية تُعقم في جهاز أرنولد؟", options: ["بيئة البويون المغذي", "بيئة الآجار المغذي", "بيئة اللبن", "بيئة سترات الصوديوم"], correct: "بيئة اللبن" },
+        { n: 15, type: "mcq", topic: "الصبغ البسيط والنماذج وانتشار البكتيريا والحركة", q: "العدسة المستخدمة للبكتيريا المصبوغة ذات تكبير:", options: ["10x", "40x", "100x", "1000x"], correct: "100x" },
+        { n: 16, type: "mcq", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "عند دراسة المستعمرة بالميكروسكوب تُستخدم العدسة الصغرى بقوة:", options: ["4x", "10x", "40x", "100x"], correct: "10x" },
+        { n: 17, type: "essay", topic: "حفظ المزارع وأشكال البكتيريا والفطر + الميكروسكوب", q: "قارن: بين البكتيريا الخيطية والفطريات الخيطية من حيث سمك الهيفات والتقسيم بجدر عرضية.", model: "البكتيريا الخيطية هيفاتها طويلة رفيعة متفرعة غير مقسمة بجدر عرضية، والفطريات الخيطية هيفاتها طويلة سميكة متفرعة مقسمة بجدر عرضية، وكلتاهما تتكاثر بالكونيديا." },
+        { n: 18, type: "mcq", topic: "الصبغ البسيط والنماذج وانتشار البكتيريا والحركة", q: "صبغة أحمر الفوكسين صبغة:", options: ["قاعدية ضعيفة", "حامضية قوية", "قاعدية قوية", "حامضية ضعيفة"], correct: "حامضية قوية" },
+        { n: 19, type: "mcq", topic: "الصبغ البسيط والنماذج وانتشار البكتيريا والحركة", q: "خلايا Bacillus subtilis:", options: ["كروية مفردة", "بيضاوية كبيرة تتكاثر بالتبرعم", "عصوية طويلة في سلاسل متجرثمة بجرثومة وسطية", "عصوية قصيرة غير متجرثمة"], correct: "عصوية طويلة في سلاسل متجرثمة بجرثومة وسطية" },
+        { n: 20, type: "tf", topic: "الصبغ البسيط والنماذج وانتشار البكتيريا والحركة", q: "خيوط الفطريات الخيطية رفيعة غير مقسمة بجدر عرضية.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 21, type: "essay", topic: "الصبغ البسيط والنماذج وانتشار البكتيريا والحركة", q: "اذكر الأماكن المحدودة الخالية من البكتيريا.", model: "داخل الصخور وداخل البراكين النشطة، الأعماق البعيدة ضمن التربة، الأنسجة الداخلية للحيوانات السليمة والنباتات." },
+        { n: 22, type: "mcq", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "اكتُشفت صبغة جرام سنة:", options: ["1874", "1884", "1894", "1904"], correct: "1884" },
+        { n: 23, type: "mcq", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "تركيز الكحول المستخدم في غسل الغشاء في صبغة جرام:", options: ["70%", "80%", "90%", "95%"], correct: "95%" },
+        { n: 24, type: "mcq", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "أي مما يلي من صفات البكتيريا G-؟", options: ["طبقة ببتيدوجليكان سميكة", "لا توجد طبقة خارجية", "توجد طبقة من الفوسفوليبيد", "تحتفظ باللون البنفسجي"], correct: "توجد طبقة من الفوسفوليبيد" },
+        { n: 25, type: "tf", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "يُغمر الغشاء باليود لمدة دقيقة في خطوات صبغة جرام.", options: ["صح", "خطأ"], correct: "صح" },
+        { n: 26, type: "essay", topic: "صبغة جرام ووصف المستعمرات وتنمية البكتيريا اللاهوائية", q: "قارن بين G+ و G- من حيث طبقة الببتيدوجليكان والطبقة الخارجية واللون النهائي.", model: "G+: ببتيدوجليكان سميكة، لا توجد طبقة خارجية، تحتفظ باللون البنفسجي. G-: ببتيدوجليكان رفيعة، توجد طبقة فوسفوليبيد \"دهون\"، تكتسب لون أحمر الفوكسين." },
+        { n: 27, type: "mcq", topic: "عزل البكتيريا وتنقيتها وتأثير العوامل الكيميائية", q: "تعتمد فكرة طريقة الأطباق المصبوبة على:", options: ["التخطيط على سطح الآجار", "تخفيف الخلايا التي تحملها عقدة إبرة التلقيح بنقلها عدة مرات مع الرج الجيد في بيئة الآجار المغذي العميق المسيل", "إحلال غاز خامل محل الأكسجين", "البسترة على 80°م"], correct: "تخفيف الخلايا التي تحملها عقدة إبرة التلقيح بنقلها عدة مرات مع الرج الجيد في بيئة الآجار المغذي العميق المسيل" },
+        { n: 28, type: "mcq", topic: "عزل البكتيريا وتنقيتها وتأثير العوامل الكيميائية", q: "في جهاز ماكنتوش يُحلّ محل الأكسجين غازا:", options: ["O2 وCO2", "H2 وCO2", "H2 فقط", "CO2 فقط"], correct: "H2 وCO2" },
+        { n: 29, type: "mcq", topic: "عزل البكتيريا وتنقيتها وتأثير العوامل الكيميائية", q: "تُحضّن الأطباق في طريقة الأطباق المصبوبة:", options: ["مقلوبة على 37°م لمدة 48 ساعة", "على 30°م لمدة 24 ساعة", "على 30°م لمدة 48 ساعة", "مقلوبة على 50°م لمدة 15 دقيقة"], correct: "مقلوبة على 37°م لمدة 48 ساعة" },
+        { n: 30, type: "tf", topic: "عزل البكتيريا وتنقيتها وتأثير العوامل الكيميائية", q: "تركيز الجنسيان 1/100000 يؤثر على البكتيريا الموجبة والسالبة لجرام معًا.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 31, type: "essay", topic: "عزل البكتيريا وتنقيتها وتأثير العوامل الكيميائية", q: "قارن بين عدد الأنابيب والأطباق في طريقتي الأطباق المصبوبة والمخطوطة.", model: "المصبوبة: 3 أنابيب آجار مغذي عميق و2 طبق بتري معقم. المخطوطة: 1 أنبوبة آجار مغذي عميق و1 طبق بتري معقم." },
+        { n: 32, type: "mcq", topic: "الصفات الفسيولوجية وتقدير الأعداد البكتيرية واختبارات IMVC", q: "أي مما يلي لا يعتمد عليه قطر منطقة التثبيط حسب النوت؟", options: ["نوع المضاد الحيوي", "تركيز المضاد الحيوي", "نوع الميكروب المختبر", "لون طبق بتري"], correct: "لون طبق بتري" },
+        { n: 33, type: "mcq", topic: "الصفات الفسيولوجية وتقدير الأعداد البكتيرية واختبارات IMVC", q: "الميكروب الذي يستخدم السترات ويسيل الجيلاتين حسب النوت هو:", options: ["E. Coli", "B. subtilis", "الاثنان معًا", "لا أحد منهما"], correct: "B. subtilis" },
+        { n: 34, type: "mcq", topic: "الصفات الفسيولوجية وتقدير الأعداد البكتيرية واختبارات IMVC", q: "طريقة تقدير العدد الكلي للبكتريا Total Bacterial Count:", options: ["تعد الخلايا الحية فقط", "لا تميز بين الخلايا الحية والميتة", "تعتمد على الجداول الإحصائية فقط", "تستخدم للمياه المعدنية فقط"], correct: "لا تميز بين الخلايا الحية والميتة" },
+        { n: 35, type: "tf", topic: "الصفات الفسيولوجية وتقدير الأعداد البكتيرية واختبارات IMVC", q: "في طريقة العد السطحي تصب البيئة الغذائية فوق التخفيف داخل الطبق.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 36, type: "essay", topic: "الصفات الفسيولوجية وتقدير الأعداد البكتيرية واختبارات IMVC", q: "في اختبار أحمر الميثيل، ماذا يعني اللون الأحمر الغامق؟ ومتى تكون النتيجة سالبة؟", model: "اللون الأحمر الغامق يعني نتيجة موجبة لأن درجة الحموضة أقل من 4.5، واللون الأحمر الفاتح له نتيجة سالبة." },
+        { n: 37, type: "mcq", topic: "العدد الكلي ولبن عباد الشمس وبادئ الزبادي", q: "في شريحة العدّ Counting chamber، يتم العدّ في عدد من المربعات يتراوح بين:", options: ["10–20 مربعًا", "50–100 مربع", "200–300 مربع", "400 مربع كلها"], correct: "50–100 مربع" },
+        { n: 38, type: "mcq", topic: "العدد الكلي ولبن عباد الشمس وبادئ الزبادي", q: "قطر الفتحة الضيقة في العدادات الإلكترونية كما ورد في السكشن:", options: ["1–2 ميكرون", "5–10 ميكرون", "20–30 ميكرون", "50–100 ميكرون"], correct: "5–10 ميكرون" },
+        { n: 39, type: "tf", topic: "العدد الكلي ولبن عباد الشمس وبادئ الزبادي", q: "من مميزات العدّ بالميكروسكوب المباشر أنه يفرّق بين الخلايا الحية والميتة.", options: ["صح", "خطأ"], correct: "خطأ" },
+        { n: 40, type: "mcq", topic: "أسئلة إضافية من المحاضرات", q: "[أنواع المرشحات] مرشح بركفيلد يتم الترشيح فيه خلال شمعة من:", options: ["الخزف غير المصقول", "أغلفة الدياتوما (طحالب بحرية)", "الأسبستوس", "نترات السليلوز"], correct: "أغلفة الدياتوما (طحالب بحرية)" }
+      ];
+
+      const TOTAL = QUESTIONS.length; // 40
+      let studentName = "";
+      let current = 0;
+      let submitting = false;
+      // answers[i]: for mcq/tf the chosen option text; for essay the typed text
+      const answers = new Array(TOTAL).fill(null);
+
+      const $ = (id) => document.getElementById(id);
+      const viewStart = $("view-start"), viewQuiz = $("view-quiz"), viewDone = $("view-done");
+      const qcard = $("qcard");
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      // Wrap any run containing digits (numbers, ranges, fractions, percents) in <bdi>
+      // so it keeps its correct logical order inside the RTL layout.
+      function fmt(s) {
+        return escapeHtml(s).replace(/[0-9][0-9.,\/+\-–—°%X]*/g, (m) => "<bdi>" + m + "</bdi>");
+      }
+      function isAnswered(i) {
+        const a = answers[i];
+        if (a === null || a === undefined) return false;
+        if (QUESTIONS[i].type === "essay") return String(a).trim().length > 0;
+        return true;
+      }
+      function answeredCount() {
+        let c = 0;
+        for (let i = 0; i < TOTAL; i++) if (isAnswered(i)) c++;
+        return c;
+      }
+
+      function renderQuestion() {
+        const item = QUESTIONS[current];
+        $("q-counter").textContent = "السؤال " + item.n + " من " + TOTAL;
+        const done = answeredCount();
+        $("answered-count").textContent = "تمت الإجابة عن " + done + " من " + TOTAL;
+        $("progress-fill").style.width = (done / TOTAL * 100) + "%";
+        $("progress-bar").setAttribute("aria-valuenow", done);
+
+        let html = "";
+        html += '<div class="q-tags"><span class="tag tag-type">' + TYPE_LABEL[item.type] + '</span>' +
+                '<span class="tag tag-topic">' + escapeHtml(item.topic) + "</span></div>";
+        html += '<p class="q-text">' + fmt(item.q) + "</p>";
+
+        if (item.type === "essay") {
+          const val = answers[current] ? String(answers[current]) : "";
+          html += '<label class="field-label" for="essay-box">إجابتك</label>' +
+                  '<textarea id="essay-box" placeholder="اكتب إجابتك هنا…">' + escapeHtml(val) + "</textarea>" +
+                  '<p class="essay-note">سؤال مقالي — اكتب إجابتك بكلماتك، وسيتم تقييمها يدويًا.</p>';
+        } else {
+          html += '<div class="options" role="radiogroup" aria-label="الاختيارات">';
+          item.options.forEach((opt, idx) => {
+            const sel = answers[current] === opt ? " selected" : "";
+            html += '<button type="button" class="option' + sel + '" role="radio" aria-checked="' + (sel ? "true" : "false") + '" data-opt="' + idx + '">' +
+                    '<span class="letter">' + LETTERS[idx] + "</span>" +
+                    "<span>" + fmt(opt) + "</span></button>";
+          });
+          html += "</div>";
+        }
+        qcard.innerHTML = html;
+
+        if (item.type === "essay") {
+          const box = $("essay-box");
+          box.addEventListener("input", () => {
+            answers[current] = box.value;
+            refreshMeta();
+          });
+        } else {
+          qcard.querySelectorAll(".option").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              answers[current] = item.options[Number(btn.getAttribute("data-opt"))];
+              renderQuestion();
+            });
+          });
+        }
+
+        $("btn-prev").disabled = current === 0;
+        $("btn-next").textContent = current === TOTAL - 1 ? "السؤال الأخير" : "التالي";
+        $("btn-next").disabled = current === TOTAL - 1;
+        renderGrid();
+      }
+
+      function refreshMeta() {
+        const done = answeredCount();
+        $("answered-count").textContent = "تمت الإجابة عن " + done + " من " + TOTAL;
+        $("progress-fill").style.width = (done / TOTAL * 100) + "%";
+        $("progress-bar").setAttribute("aria-valuenow", done);
+        renderGrid();
+      }
+
+      function renderGrid() {
+        const grid = $("qgrid");
+        let html = "";
+        for (let i = 0; i < TOTAL; i++) {
+          const cls = [];
+          if (isAnswered(i)) cls.push("answered");
+          if (i === current) cls.push("current");
+          html += '<button type="button" class="' + cls.join(" ") + '" data-i="' + i + '" aria-label="السؤال ' + (i + 1) + '">' + (i + 1) + "</button>";
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            current = Number(b.getAttribute("data-i"));
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      function goTo(i) {
+        current = Math.max(0, Math.min(TOTAL - 1, i));
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ---------- Start ----------
+      $("start-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("student-name").value.trim();
+        if (!name) {
+          $("name-error").hidden = false;
+          $("student-name").focus();
+          return;
+        }
+        $("name-error").hidden = true;
+        studentName = name;
+        viewStart.hidden = true;
+        viewQuiz.hidden = false;
+        renderQuestion();
+        window.scrollTo({ top: 0 });
+      });
+      $("student-name").addEventListener("input", () => { $("name-error").hidden = true; });
+
+      // ---------- Navigation ----------
+      $("btn-prev").addEventListener("click", () => goTo(current - 1));
+      $("btn-next").addEventListener("click", () => goTo(current + 1));
+      $("btn-grid").addEventListener("click", () => {
+        const panel = $("grid-panel");
+        panel.hidden = !panel.hidden;
+        $("btn-grid").setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) renderGrid();
+      });
+
+      // ---------- Submit ----------
+      function buildReport() {
+        let score = 0;
+        const graded = QUESTIONS.filter((q) => q.type !== "essay");
+        graded.forEach((q) => {
+          const a = answers[q.n - 1];
+          if (a !== null && a !== undefined && String(a).trim() === q.correct) score++;
+        });
+        const lines = [];
+        lines.push("اختبار الميكروبيولوجي — المستوى الثاني");
+        lines.push("");
+        lines.push("الاسم: " + studentName);
+        lines.push("الدرجة (اختيار من متعدد وصح/خطأ): " + score + " من 32");
+        lines.push("");
+        QUESTIONS.forEach((q) => {
+          const raw = answers[q.n - 1];
+          const studentAns = (raw === null || raw === undefined || String(raw).trim() === "") ? "لم يُجب" : String(raw).trim();
+          lines.push("س" + q.n + " (" + TYPE_LABEL[q.type] + "): " + q.q);
+          lines.push("إجابة الطالب: " + studentAns);
+          if (q.type === "essay") {
+            lines.push("(مقالي — يصحح يدويًا)");
+            lines.push("الإجابة النموذجية: " + q.model);
+          } else if (raw !== null && raw !== undefined && String(raw).trim() === q.correct) {
+            lines.push("✓ صح");
+          } else {
+            lines.push("✗ خطأ — الصح: " + q.correct);
+          }
+          lines.push("");
+        });
+        return { score: score, text: lines.join("\n") };
+      }
+
+      function openConfirm() {
+        if (submitting) return;
+        const missing = TOTAL - answeredCount();
+        const warn = $("confirm-warn");
+        if (missing > 0) {
+          warn.hidden = false;
+          warn.textContent = "تنبيه: ما زال هناك " + missing + (missing === 1 ? " سؤال" : " أسئلة") + " بدون إجابة. يمكنك الرجوع لإكمالها أو التسليم الآن على أي حال.";
+          $("btn-confirm-send").textContent = "إرسال على أي حال";
+        } else {
+          warn.hidden = true;
+          $("btn-confirm-send").textContent = "تأكيد التسليم";
+        }
+        $("confirm-overlay").hidden = false;
+      }
+      function closeConfirm() { $("confirm-overlay").hidden = true; }
+
+      async function doSubmit() {
+        if (submitting) return;
+        submitting = true;
+        closeConfirm();
+        $("send-error").hidden = true;
+        const sendBtn = $("btn-submit");
+        const confirmBtn = $("btn-confirm-send");
+        sendBtn.disabled = true;
+        confirmBtn.disabled = true;
+        const originalText = sendBtn.textContent;
+        sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> جارٍ الإرسال…';
+
+        const report = buildReport();
+        try {
+          await fetch(FORM_ACTION_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ [ENTRY_NAME]: studentName, [ENTRY_ANSWERS]: report.text })
+          });
+          viewQuiz.hidden = true;
+          $("done-name").textContent = studentName;
+          viewDone.hidden = false;
+          window.scrollTo({ top: 0 });
+        } catch (err) {
+          submitting = false;
+          sendBtn.disabled = false;
+          confirmBtn.disabled = false;
+          sendBtn.textContent = originalText;
+          $("send-error").hidden = false;
+          $("send-error").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      $("btn-submit").addEventListener("click", openConfirm);
+      $("btn-confirm-back").addEventListener("click", closeConfirm);
+      $("btn-confirm-send").addEventListener("click", doSubmit);
+      $("btn-retry").addEventListener("click", doSubmit);
+      $("confirm-overlay").addEventListener("click", (e) => { if (e.target === $("confirm-overlay")) closeConfirm(); });
+    </script>
+  </body>
+</html>
