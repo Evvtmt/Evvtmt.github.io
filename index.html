@@ -83,7 +83,7 @@
         display: grid; place-items: center; margin-bottom: 16px;
       }
       .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.35; }
-      .hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 1.02rem; max-width: 46ch; }
+      .hero .hero-subtitle { margin: 0; color: rgba(255,255,255,0.92); font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
       .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
       .chip {
         background: rgba(255,255,255,0.14); color: #fff;
@@ -247,18 +247,10 @@
             </svg>
           </div>
           <h1>أهلاً بيكي يا دعاء 👋</h1>
-          <p>اختبار الميكروبيولوجي — المستوى الثاني، والأصعب المرة دي. جبتي <bdi>28</bdi> من <bdi>32</bdi> في المستوى الأول… جاهزة للمستوى الثاني؟ جاوبي على كل الأسئلة ثم اضغطي «تسليم الاختبار».</p>
-          <div class="chips">
-            <span class="chip"><bdi>40</bdi> سؤال</span>
-            <span class="chip"><bdi>24</bdi> اختيار من متعدد</span>
-            <span class="chip"><bdi>8</bdi> صح / خطأ</span>
-            <span class="chip"><bdi>8</bdi> مقالي</span>
-          </div>
+          <div class="hero-subtitle">المستوى الثاني — أصعب</div>
         </div>
 
         <div class="card">
-          <h2>قبل ما تبدأ</h2>
-          <p class="hint">تقدر تتنقل بين الأسئلة بحرية وترجع تعدّل أي إجابة قبل التسليم.</p>
           <form id="start-form" novalidate>
             <label class="field-label" for="student-name">الاسم بالكامل</label>
             <input type="text" id="student-name" name="student-name" autocomplete="name" value="Doaa Hussien" placeholder="اكتب اسمك بالكامل" />
