@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>اختبار حيوان زراعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7f6;
+        --surface: #ffffff;
+        --surface-2: #eef4f2;
+        --ink: #14201d;
+        --ink-soft: #4c5f5a;
+        --line: #d8e2de;
+        --accent: #0b7a5c;
+        --accent-strong: #065c44;
+        --accent-soft: #e2f2ec;
+        --accent-ink: #ffffff;
+        --warn-bg: #fdf3e3;
+        --warn-ink: #7a4d05;
+        --warn-line: #ecd9ae;
+        --danger: #b3352c;
+        --shadow: 0 10px 30px rgba(10, 50, 40, 0.08);
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1513;
+          --surface: #16211e;
+          --surface-2: #1c2a26;
+          --ink: #e8f0ed;
+          --ink-soft: #9db3ac;
+          --line: #2b3d37;
+          --accent: #2fbb8f;
+          --accent-strong: #5fd3ab;
+          --accent-soft: #17382d;
+          --accent-ink: #06231a;
+          --warn-bg: #33270f;
+          --warn-ink: #f0cd8a;
+          --warn-line: #57451c;
+          --danger: #ff8a7d;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.7;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input, textarea { font: inherit; }
+      button { cursor: pointer; }
+      bdi { unicode-bidi: isolate; }
+      .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 48px; }
+      [hidden] { display: none !important; }
+
+      /* ---------- Start screen ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--accent-strong);
+        color: #fff;
+        border-radius: 26px;
+        padding: 38px 26px 30px;
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: #0f4d39; }
+      }
+      .hero svg.dishes { position: absolute; inset-inline-end: -30px; top: -30px; opacity: 0.16; pointer-events: none; }
+      .hero .flask {
+        width: 58px; height: 58px; border-radius: 16px;
+        background: rgba(255,255,255,0.14);
+        display: grid; place-items: center; margin-bottom: 16px;
+      }
+      .hero h1 { margin: 0 0 8px; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.35; }
+      .hero .hero-subtitle { margin: 0; color: rgba(255,255,255,0.92); font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+      .chip {
+        background: rgba(255,255,255,0.14); color: #fff;
+        border: 1px solid rgba(255,255,255,0.25);
+        padding: 5px 13px; border-radius: 999px; font-size: 0.9rem; font-weight: 500;
+      }
+      .card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); box-shadow: var(--shadow);
+        padding: 24px 22px; margin-top: 18px;
+      }
+      .card h2 { margin: 0 0 6px; font-size: 1.15rem; }
+      .card p.hint { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
+      label.field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+      input[type="text"] {
+        width: 100%; min-height: 52px; padding: 10px 14px;
+        border: 1.5px solid var(--line); border-radius: 12px;
+        background: var(--surface); color: var(--ink); font-size: 1.05rem;
+      }
+      input[type="text"]:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .field-error { color: var(--danger); font-size: 0.92rem; margin-top: 8px; font-weight: 500; }
+      .btn {
+        border: 0; border-radius: 12px; font-weight: 600;
+        min-height: 50px; padding: 10px 22px; font-size: 1.02rem;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); width: 100%; margin-top: 18px; }
+      .btn-primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: var(--accent); filter: brightness(1.1); } }
+      .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+      .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+      .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      /* ---------- Quiz ---------- */
+      .quiz-top {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--bg); padding: 12px 0 10px;
+      }
+      .quiz-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+      .quiz-meta .now { font-weight: 700; font-size: 1.05rem; }
+      .quiz-meta .done-count { color: var(--ink-soft); font-size: 0.93rem; font-weight: 500; }
+      .progress { height: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+      .progress > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width 0.3s ease; width: 0%; }
+      @media (prefers-reduced-motion: reduce) { .progress > div { transition: none; } }
+      .qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 20px; margin-top: 8px; }
+      .q-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .tag { font-size: 0.83rem; font-weight: 600; padding: 3px 11px; border-radius: 999px; }
+      .tag-type { background: var(--accent-soft); color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .tag-type { color: var(--accent-strong); } }
+      .tag-topic { background: var(--surface-2); color: var(--ink-soft); border: 1px solid var(--line); }
+      .q-text { font-size: 1.18rem; font-weight: 600; line-height: 1.9; margin: 0 0 20px; overflow-wrap: break-word; }
+      .options { display: grid; gap: 10px; }
+      .option {
+        display: flex; align-items: center; gap: 12px; text-align: start;
+        width: 100%; min-height: 56px; padding: 12px 14px;
+        background: var(--surface); color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 14px;
+        font-size: 1.03rem; line-height: 1.7;
+      }
+      .option:hover { border-color: var(--accent); }
+      .option .letter {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 10px;
+        background: var(--surface-2); border: 1px solid var(--line);
+        display: grid; place-items: center; font-weight: 700; font-size: 0.98rem;
+      }
+      .option.selected { border-color: var(--accent); background: var(--accent-soft); }
+      .option.selected .letter { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      textarea {
+        width: 100%; min-height: 170px; resize: vertical;
+        padding: 14px; border: 1.5px solid var(--line); border-radius: 14px;
+        background: var(--surface); color: var(--ink); font-size: 1.03rem; line-height: 1.8;
+      }
+      textarea:focus { outline: 3px solid var(--accent-soft); border-color: var(--accent); }
+      .essay-note { color: var(--ink-soft); font-size: 0.9rem; margin-top: 8px; }
+      .nav-row { display: flex; gap: 10px; margin-top: 18px; }
+      .nav-row .btn { flex: 1; }
+      .nav-row .btn-primary { margin-top: 0; width: auto; }
+      .tools-row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+      .tools-row .btn { flex: 1; min-height: 48px; }
+      .btn-submit { background: var(--accent-strong); color: #fff; }
+      @media (prefers-color-scheme: dark) { .btn-submit { background: var(--accent); color: var(--accent-ink); } }
+      .grid-panel { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); }
+      .grid-panel h3 { margin: 0 0 4px; font-size: 1rem; }
+      .grid-panel p { margin: 0 0 14px; color: var(--ink-soft); font-size: 0.9rem; }
+      .qgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+      .qgrid button {
+        min-height: 46px; border-radius: 11px; font-weight: 600; font-size: 0.98rem;
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-soft);
+      }
+      .qgrid button.answered { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .qgrid button.current { border-color: var(--accent); color: var(--accent-strong); box-shadow: 0 0 0 2px var(--accent-soft); }
+      .qgrid button.answered.current { color: var(--accent-ink); box-shadow: 0 0 0 2px var(--accent-soft); }
+
+      /* ---------- Modal ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 50; background: rgba(6, 20, 16, 0.55);
+        display: grid; place-items: end center; padding: 14px;
+      }
+      @media (min-width: 640px) { .overlay { place-items: center; } }
+      .modal {
+        background: var(--surface); color: var(--ink); border-radius: 20px;
+        padding: 24px 22px; max-width: 480px; width: 100%; box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+        padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
+      }
+      .modal h3 { margin: 0 0 8px; font-size: 1.15rem; }
+      .modal p { margin: 0 0 18px; color: var(--ink-soft); }
+      .modal .warn-box {
+        background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-line);
+        border-radius: 12px; padding: 12px 14px; margin-bottom: 18px; font-weight: 500;
+      }
+      .modal .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .modal .row .btn { flex: 1; margin-top: 0; width: auto; }
+
+      /* ---------- Done / error ---------- */
+      .done-card { text-align: center; padding: 48px 24px; }
+      .done-icon {
+        width: 84px; height: 84px; margin: 0 auto 20px; border-radius: 50%;
+        background: var(--accent-soft); display: grid; place-items: center;
+      }
+      .done-card h2 { margin: 0 0 10px; font-size: 1.5rem; }
+      .done-card p { margin: 0; color: var(--ink-soft); }
+      .done-card .who { margin-top: 14px; font-weight: 600; color: var(--ink); }
+      .error-box {
+        background: var(--warn-bg); border: 1px solid var(--warn-line); color: var(--warn-ink);
+        border-radius: var(--radius); padding: 20px 22px; margin-top: 18px; text-align: center;
+      }
+      .error-box .btn { margin-top: 14px; }
+      .spinner {
+        width: 18px; height: 18px; border-radius: 50%;
+        border: 3px solid rgba(255,255,255,0.35); border-top-color: currentColor;
+        animation: spin 0.8s linear infinite; display: inline-block;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ======== Start screen ======== -->
+      <section id="view-start">
+        <div class="hero">
+          <svg class="dishes" width="260" height="260" viewBox="0 0 260 260" fill="none" aria-hidden="true">
+            <circle cx="200" cy="50" r="52" stroke="#fff" stroke-width="2"/>
+            <circle cx="200" cy="50" r="10" fill="#fff"/>
+            <circle cx="182" cy="38" r="6" fill="#fff"/>
+            <circle cx="216" cy="66" r="7" fill="#fff"/>
+            <circle cx="60" cy="180" r="70" stroke="#fff" stroke-width="2"/>
+            <circle cx="42" cy="162" r="9" fill="#fff"/>
+            <circle cx="84" cy="196" r="6" fill="#fff"/>
+            <circle cx="60" cy="180" r="5" fill="#fff"/>
+            <circle cx="215" cy="205" r="34" stroke="#fff" stroke-width="2"/>
+            <circle cx="215" cy="205" r="6" fill="#fff"/>
+          </svg>
+          <div class="flask" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/>
+              <path d="M8.5 2h7"/>
+              <path d="M7 15h10"/>
+            </svg>
+          </div>
+          <h1>أهلاً بيكي يا بسبوسة 👋</h1>
+          <div class="hero-subtitle">اختبار حيوان زراعي</div>
+        </div>
+
+        <div class="card">
+          <form id="start-form" novalidate>
+            <label class="field-label" for="student-name">الاسم بالكامل</label>
+            <input type="text" id="student-name" name="student-name" autocomplete="name" value="بسبوسة" placeholder="اكتب اسمك بالكامل" />
+            <p class="field-error" id="name-error" hidden>من فضلك اكتب الاسم بالكامل قبل بدء الاختبار.</p>
+            <button type="submit" class="btn btn-primary">ابدأ الاختبار</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ======== Quiz screen ======== -->
+      <section id="view-quiz" hidden>
+        <div class="quiz-top">
+          <div class="quiz-meta">
+            <span class="now" id="q-counter">السؤال 1 من 40</span>
+            <span class="done-count" id="answered-count">تمت الإجابة عن 0 من 40</span>
+          </div>
+          <div class="progress" role="progressbar" aria-label="تقدم الإجابة" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progress-bar">
+            <div id="progress-fill"></div>
+          </div>
+        </div>
+
+        <article class="qcard" id="qcard" aria-live="polite"></article>
+
+        <div class="nav-row">
+          <button type="button" class="btn btn-ghost" id="btn-prev">السابق</button>
+          <button type="button" class="btn btn-primary" id="btn-next">التالي</button>
+        </div>
+        <div class="tools-row">
+          <button type="button" class="btn btn-ghost" id="btn-grid" aria-expanded="false">كل الأسئلة</button>
+          <button type="button" class="btn btn-submit" id="btn-submit">تسليم الاختبار</button>
+        </div>
+
+        <div class="grid-panel" id="grid-panel" hidden>
+          <h3>التنقل بين الأسئلة</h3>
+          <p>الأرقام الخضراء أسئلة جاوبت عليها. اضغط أي رقم للانتقال إليه.</p>
+          <div class="qgrid" id="qgrid"></div>
+        </div>
+
+        <div class="error-box" id="send-error" hidden>
+          <strong>حدثت مشكلة أثناء الإرسال.</strong>
+          <p style="margin:6px 0 0">إجاباتك محفوظة على هذه الصفحة ولم تُفقد. تحقق من الاتصال بالإنترنت ثم حاول مرة أخرى.</p>
+          <button type="button" class="btn btn-primary" id="btn-retry" style="width:auto">إعادة المحاولة</button>
+        </div>
+      </section>
+
+      <!-- ======== Thank-you screen ======== -->
+      <section id="view-done" hidden>
+        <div class="card done-card">
+          <div class="done-icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <h2>تم استلام إجاباتك بنجاح</h2>
+          <p>شكرًا لك، وصلت إجاباتك وتم تسجيلها.</p>
+          <p class="who" id="done-name"></p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======== Submit confirmation modal ======== -->
+    <div class="overlay" id="confirm-overlay" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+        <h3 id="confirm-title">تسليم الاختبار؟</h3>
+        <div class="warn-box" id="confirm-warn" hidden></div>
+        <p id="confirm-text">بعد التسليم لن تتمكن من تعديل إجاباتك.</p>
+        <div class="row">
+          <button type="button" class="btn btn-ghost" id="btn-confirm-back">رجوع للإكمال</button>
+          <button type="button" class="btn btn-primary" id="btn-confirm-send">تأكيد التسليم</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ===== إعدادات إرسال النتائج =====
+      const FORM_ACTION_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdEp6D1jJRSDwll7p2q9tdowu2rB3BokSP7qZF1bIZAKq893g/formResponse";
+      const ENTRY_NAME = "entry.43538187";
+      const ENTRY_ANSWERS = "entry.1999581325";
+      // =================================================================
+
+      const TYPE_LABEL = { mcq: "اختيار من متعدد", tf: "صح/خطأ", essay: "مقالي" };
+      const LETTERS = ["أ", "ب", "ج", "د"];
+
+      const QUESTIONS = [
+        {
+                "n": 1,
+                "type": "mcq",
+                "topic": "الجهاز الدوري",
+                "q": "الجهاز الدوري في الديدان الحلقية:",
+                "options": [
+                        "مفتوح",
+                        "مغلق",
+                        "لا يوجد",
+                        "لا يوجد حقيقي"
+                ],
+                "correct": "مغلق"
+        },
+        {
+                "n": 2,
+                "type": "tf",
+                "topic": "تجويف الجسم",
+                "q": "الديدان المفلطحة عديمة تجويف الجسم.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 3,
+                "type": "mcq",
+                "topic": "الأنسجة",
+                "q": "النسيج الانتقالي يوجد في:",
+                "options": [
+                        "المعدة",
+                        "القصبة الهوائية",
+                        "المثانة",
+                        "الكبد"
+                ],
+                "correct": "المثانة"
+        },
+        {
+                "n": 4,
+                "type": "mcq",
+                "topic": "طفيليات الأسماك",
+                "q": "قمل السمك يتبع:",
+                "options": [
+                        "الرخويات",
+                        "القشريات من مفصليات الأرجل",
+                        "الديدان الحلقية",
+                        "اللاسعات"
+                ],
+                "correct": "القشريات من مفصليات الأرجل"
+        },
+        {
+                "n": 5,
+                "type": "essay",
+                "topic": "التكاثر",
+                "q": "اذكر مراحل تكوين الحيوان المنوي بالترتيب مع شرح مختصر لكل مرحلة.",
+                "model": "أربع مراحل: 1) التكاثر: الخلايا المنوية الأولية تتكاثر بالانقسام الميتوزي. 2) النمو: الخلايا تكبر. 3) الانقسام الميوزي الأول والثاني وينتج طلائع منوية أحادية العدد الكروموسومي. 4) التحول: الطليعة تتحول لحيوان منوي ناضج له رأس وعنق وذيل."
+        },
+        {
+                "n": 6,
+                "type": "mcq",
+                "topic": "التكاثر",
+                "q": "الخنثى (Monocious) تعني:",
+                "options": [
+                        "الجهازان التناسليان الذكري والأنثوي على نفس الفرد",
+                        "الجهازان على فردين مختلفين",
+                        "إنتاج أفراد من بيض غير مخصب",
+                        "التكاثر بالتبرعم"
+                ],
+                "correct": "الجهازان التناسليان الذكري والأنثوي على نفس الفرد"
+        },
+        {
+                "n": 7,
+                "type": "mcq",
+                "topic": "العلاقات البيئية",
+                "q": "العلاقة بين السوطيات في القناة الهضمية للنمل الأبيض والنمل هي:",
+                "options": [
+                        "تطفل",
+                        "معايشة",
+                        "تكافل",
+                        "افتراس"
+                ],
+                "correct": "تكافل"
+        },
+        {
+                "n": 8,
+                "type": "mcq",
+                "topic": "التكاثر",
+                "q": "بيض الحشرات من حيث توزيع المح:",
+                "options": [
+                        "قليل المح موزع بانتظام",
+                        "متوسط المح طرفي",
+                        "كثير المح طرفي",
+                        "مركزي المح"
+                ],
+                "correct": "مركزي المح"
+        },
+        {
+                "n": 9,
+                "type": "essay",
+                "topic": "الآفات",
+                "q": "دخلت مزرعة أشجار فاكهة تحتها خضراوات ولقيت أوراق صفراء كتير. توقّع حيوانين على الأقل مسببين لكده، واذكر علامات كل واحد.",
+                "model": "نيماتودا تعقد الجذور في التربة: عقد وانتفاخات على الجذور وذبول واصفرار وتقزم. والعنكبوت الأحمر العادي على الأوراق: بقع صفراء وبهتان ونسيج عنكبوتي على السطح السفلي للورقة. (وفي حقل كرنب متقزم أصفر الأوراق يُتوقع أيضًا طفيل جذور الكرنب.)"
+        },
+        {
+                "n": 10,
+                "type": "mcq",
+                "topic": "الآفات",
+                "q": "إذا كانت الكثافة العددية للآفة أقل من الحد الحرج الاقتصادي تسمى:",
+                "options": [
+                        "آفة رئيسية",
+                        "آفة كامنة",
+                        "آفة وبائية",
+                        "آفة موسمية"
+                ],
+                "correct": "آفة كامنة"
+        },
+        {
+                "n": 11,
+                "type": "mcq",
+                "topic": "طفيليات الأسماك",
+                "q": "الطور المعدي لطفيل النقطة البيضاء في الأسماك هو:",
+                "options": [
+                        "الميراسيديم",
+                        "السركاريا",
+                        "الثيرومونت (الحيوان الهدبي السابح الحر)",
+                        "البيضة"
+                ],
+                "correct": "الثيرومونت (الحيوان الهدبي السابح الحر)"
+        },
+        {
+                "n": 12,
+                "type": "essay",
+                "topic": "دورات الحياة",
+                "q": "اشرح دورة حياة الدودة الكبدية العظمى، مع ذكر العائل الوسطي والطور المعدي للعائل النهائي.",
+                "model": "بيض مخصب يخرج مع براز العائل، ينمو الجنين داخل البيضة ويخرج ميراسيديم يبحث عن العائل الوسطي وهو قوقع ليمنيا (Limnaea)، يخترقه ويتحول لحوصلة جرثومية ثم ريديا ثم سركاريا، تخرج السركاريا وتتكيس على الحشائش في صورة ميتاسركاريا وهي الطور المعدي للعائل النهائي، يأكلها الإنسان أو الحيوان فتخترق الأمعاء وتصل للكبد والقنوات المرارية وتنمو وتضع البيض."
+        },
+        {
+                "n": 13,
+                "type": "mcq",
+                "topic": "الآفات",
+                "q": "خيال المآتة يستخدم في حقول القمح لمكافحة:",
+                "options": [
+                        "الفئران",
+                        "الطيور الضارة",
+                        "النيماتودا",
+                        "العنكبوت الأحمر"
+                ],
+                "correct": "الطيور الضارة"
+        },
+        {
+                "n": 14,
+                "type": "tf",
+                "topic": "الآفات",
+                "q": "الفأر النرويجي يتواجد في مقالب الزبالة.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 15,
+                "type": "mcq",
+                "topic": "حيوانات التربة",
+                "q": "السرطانات الأرضية تفضل الأراضي:",
+                "options": [
+                        "الجافة",
+                        "ذات الرطوبة العالية",
+                        "الرملية الجافة",
+                        "الملحية"
+                ],
+                "correct": "ذات الرطوبة العالية"
+        },
+        {
+                "n": 16,
+                "type": "tf",
+                "topic": "الرخويات",
+                "q": "التزاوج والتلقيح في قوقع الحدائق خلطي رغم إنه خنثى.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 17,
+                "type": "essay",
+                "topic": "دورات الحياة",
+                "q": "اشرح دورة حياة طفيل جذور الكرنب وأعراض الإصابة به.",
+                "model": "جراثيم ساكنة في التربة، عند توافر الظروف تتحول لطور سوطي متحرك وهو الطور المعدي، يتجه للشعيرات الجذرية ويخترق بشرة وقشرة الجذر، يكوّن بلازموديوم في الجذر ينقسم ويكوّن حوصلة جرثومية تنفجر وتحرر طورًا سوطيًا، ثم تتكون جراثيم ترجع للتربة وتعيد الدورة. الأعراض: أورام وتدرن على الجذور، تقزم البادرات، اصفرار الأوراق."
+        },
+        {
+                "n": 18,
+                "type": "mcq",
+                "topic": "الجهاز الدوري",
+                "q": "الجهاز الدوري في مفصليات الأرجل:",
+                "options": [
+                        "مغلق",
+                        "مفتوح",
+                        "لا يوجد",
+                        "مغلق والدم فيه هيموجلوبين"
+                ],
+                "correct": "مفتوح"
+        },
+        {
+                "n": 19,
+                "type": "mcq",
+                "topic": "التصنيف",
+                "q": "الديدان الأسطوانية ليس لها:",
+                "options": [
+                        "قناة هضمية كاملة",
+                        "جهاز دوري وتنفسي حقيقي",
+                        "تجويف جسم كاذب",
+                        "عضلات طولية"
+                ],
+                "correct": "جهاز دوري وتنفسي حقيقي"
+        },
+        {
+                "n": 20,
+                "type": "tf",
+                "topic": "الأنسجة",
+                "q": "العظم نسيج ضام هيكلي.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 21,
+                "type": "essay",
+                "topic": "الأوليات",
+                "q": "اشرح دور الأوليات في خصوبة التربة وتدوير المخلفات.",
+                "model": "السوطيات تلعب دورًا هامًا في تثبيت الآزوت (النتروجين) في التربة، والهدبيات تحلل المادة العضوية وتجعلها أكثر ملاءمة لتغذية النبات وتنشط في الطبقة السطحية، والأميبات تكثر في الطبقة السطحية."
+        },
+        {
+                "n": 22,
+                "type": "tf",
+                "topic": "الأوليات",
+                "q": "التكاثر في الأميبا لا جنسي.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 23,
+                "type": "mcq",
+                "topic": "الإخراج",
+                "q": "الإخراج في مفصليات الأرجل غالبًا عن طريق:",
+                "options": [
+                        "الخلايا اللهبية",
+                        "النفريديا",
+                        "أنابيب ملبيجي",
+                        "الخلايا البولية"
+                ],
+                "correct": "أنابيب ملبيجي"
+        },
+        {
+                "n": 24,
+                "type": "mcq",
+                "topic": "الإخراج",
+                "q": "الإخراج في الديدان الحلقية عن طريق:",
+                "options": [
+                        "أنابيب ملبيجي",
+                        "النفريديا، زوج في كل حلقة",
+                        "الخلايا اللهبية",
+                        "لا يوجد إخراج"
+                ],
+                "correct": "النفريديا، زوج في كل حلقة"
+        },
+        {
+                "n": 25,
+                "type": "mcq",
+                "topic": "الطفيليات",
+                "q": "أوضح مثال على ارتباط دورة حياة الطفيل بدورة حياة عائله هو:",
+                "options": [
+                        "الإسكارس",
+                        "البلهارسيا",
+                        "الفلاريا",
+                        "الدودة الشريطية"
+                ],
+                "correct": "الفلاريا"
+        },
+        {
+                "n": 26,
+                "type": "essay",
+                "topic": "المقارنات",
+                "q": "قارن بين الديدان المفلطحة والأسطوانية والحلقية ومفصليات الأرجل من حيث: تجويف الجسم، الجهاز الدوري، الإخراج.",
+                "model": "المفلطحة: لا تجويف جسم، لا جهاز دوري، إخراج بخلايا لهبية. الأسطوانية: تجويف كاذب، لا جهاز دوري حقيقي، إخراج بخلايا بولية وأنابيب على شكل حرف H. الحلقية: تجويف حقيقي، جهاز دوري مغلق والدم فيه هيموجلوبين، إخراج بنفريديا زوج في كل حلقة. مفصليات الأرجل: تجويف مختلط/حقيقي بصياغة السؤال، جهاز دوري مفتوح، إخراج بأنابيب ملبيجي غالبًا."
+        },
+        {
+                "n": 27,
+                "type": "mcq",
+                "topic": "العنكبوت الأحمر",
+                "q": "العنكبوت الأحمر العادي يفضل إصابة:",
+                "options": [
+                        "السطح العلوي لورقة النبات",
+                        "السطح السفلي لورقة النبات",
+                        "الجذور",
+                        "الساق"
+                ],
+                "correct": "السطح السفلي لورقة النبات"
+        },
+        {
+                "n": 28,
+                "type": "mcq",
+                "topic": "النيماتودا",
+                "q": "الطور المعدي لنيماتودا تعقد الجذور هو:",
+                "options": [
+                        "الطور اليرقي الأول",
+                        "الطور اليرقي الثاني",
+                        "الأنثى الكاملة",
+                        "البيضة"
+                ],
+                "correct": "الطور اليرقي الثاني"
+        },
+        {
+                "n": 29,
+                "type": "tf",
+                "topic": "ديدان الأرض",
+                "q": "ديدان الأرض خنثى والتلقيح فيها خلطي.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 30,
+                "type": "mcq",
+                "topic": "ديدان الأرض",
+                "q": "من فوائد ديدان الأرض للتربة:",
+                "options": [
+                        "تقليب التربة وتهويتها بحفر الأنفاق",
+                        "زيادة ملوحة التربة",
+                        "منع نمو الجذور",
+                        "نقل الأمراض فقط"
+                ],
+                "correct": "تقليب التربة وتهويتها بحفر الأنفاق"
+        },
+        {
+                "n": 31,
+                "type": "essay",
+                "topic": "التكوين الجنيني",
+                "q": "اذكر خطوات التكوين الجنيني في حيوان السهيم بالترتيب.",
+                "model": "بيضة مخصبة، ثم انقسامات متتالية 2 ثم 4 ثم 8 خلايا، ثم مورولا وهي كرة مصمتة من الخلايا، ثم بلاستيولا وهي كرة مجوفة، ثم جاسترولا بالانغماد وتكوين طبقتين جنينيتين، ثم نيورولا بتكوين الأنبوب العصبي والحبل الظهري، ثم اليرقة."
+        },
+        {
+                "n": 32,
+                "type": "mcq",
+                "topic": "التكاثر",
+                "q": "التكاثر البكري (Parthenogenesis) هو:",
+                "options": [
+                        "إنتاج أفراد جديدة من بيض غير مخصب",
+                        "التكاثر بالتبرعم",
+                        "تجدد الأجزاء المفقودة",
+                        "التلقيح الخلطي"
+                ],
+                "correct": "إنتاج أفراد جديدة من بيض غير مخصب"
+        },
+        {
+                "n": 33,
+                "type": "tf",
+                "topic": "التصنيف",
+                "q": "اللاسعات حيوانات ثنائية الطبقات الجنينية وليس بها طبقة الميزودرم.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 34,
+                "type": "mcq",
+                "topic": "الرخويات",
+                "q": "الجهاز العصبي في الرخويات يتكون من:",
+                "options": [
+                        "زوج واحد من العقد العصبية",
+                        "زوجين من العقد العصبية",
+                        "3 أزواج عقد عصبية",
+                        "لا يوجد جهاز عصبي"
+                ],
+                "correct": "3 أزواج عقد عصبية"
+        },
+        {
+                "n": 35,
+                "type": "mcq",
+                "topic": "التصنيف",
+                "q": "يحدث الهضم داخل الخلية في قبيلة:",
+                "options": [
+                        "اللاسعات",
+                        "الإسفنجيات",
+                        "الرخويات",
+                        "الحبليات"
+                ],
+                "correct": "الإسفنجيات"
+        },
+        {
+                "n": 36,
+                "type": "essay",
+                "topic": "التصنيف",
+                "q": "اذكر 3 أمثلة على الأقل لقبائل المملكة الحيوانية ودورها الاقتصادي أو البيئي (نافع أو ضار) مع ذكر القبيلة.",
+                "model": "أمثلة: الأوليات (تحلل المادة العضوية والسوطيات تثبت الآزوت — نافع)، ديدان الأرض من الحلقيات (تقليب وتهوية التربة — نافع)، نيماتودا تعقد الجذور من الأسطوانية (عقد على الجذور واصفرار وتقزم — ضار)، العنكبوت الأحمر من مفصليات الأرجل (امتصاص عصارة الأوراق — ضار)، العناكب من مفصليات الأرجل (افتراس الحشرات الضارة — نافع)."
+        },
+        {
+                "n": 37,
+                "type": "tf",
+                "topic": "الحبليات",
+                "q": "قلب الطيور يتكون من 4 حجرات.",
+                "options": [
+                        "صح",
+                        "خطأ"
+                ],
+                "correct": "صح"
+        },
+        {
+                "n": 38,
+                "type": "mcq",
+                "topic": "الحبليات",
+                "q": "التنفس في البرمائيات يكون بـ:",
+                "options": [
+                        "الرئات فقط",
+                        "الخياشيم فقط",
+                        "الجلد فقط",
+                        "الرئات والخياشيم والجلد (كل ما سبق)"
+                ],
+                "correct": "الرئات والخياشيم والجلد (كل ما سبق)"
+        },
+        {
+                "n": 39,
+                "type": "mcq",
+                "topic": "دورات الحياة",
+                "q": "العائل الوسطي للدودة الكبدية العظمى هو قوقع:",
+                "options": [
+                        "بولينس (Bulinus)",
+                        "ليمنيا (Limnaea)",
+                        "قوقع الحدائق",
+                        "لا يوجد عائل وسطي"
+                ],
+                "correct": "ليمنيا (Limnaea)"
+        },
+        {
+                "n": 40,
+                "type": "mcq",
+                "topic": "دورات الحياة",
+                "q": "الطور المعدي للعائل النهائي في الدودة الكبدية العظمى هو:",
+                "options": [
+                        "الميراسيديم",
+                        "الريديا",
+                        "السركاريا",
+                        "الميتاسركاريا على الحشائش"
+                ],
+                "correct": "الميتاسركاريا على الحشائش"
+        }
+];
+
+      const TOTAL = QUESTIONS.length; // 40
+      let studentName = "";
+      let current = 0;
+      let submitting = false;
+      // answers[i]: for mcq/tf the chosen option text; for essay the typed text
+      const answers = new Array(TOTAL).fill(null);
+
+      const $ = (id) => document.getElementById(id);
+      const viewStart = $("view-start"), viewQuiz = $("view-quiz"), viewDone = $("view-done");
+      const qcard = $("qcard");
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      // Wrap any run containing digits (numbers, ranges, fractions, percents) in <bdi>
+      // so it keeps its correct logical order inside the RTL layout.
+      function fmt(s) {
+        return escapeHtml(s).replace(/[0-9][0-9.,\/+\-–—°%X]*/g, (m) => "<bdi>" + m + "</bdi>");
+      }
+      function isAnswered(i) {
+        const a = answers[i];
+        if (a === null || a === undefined) return false;
+        if (QUESTIONS[i].type === "essay") return String(a).trim().length > 0;
+        return true;
+      }
+      function answeredCount() {
+        let c = 0;
+        for (let i = 0; i < TOTAL; i++) if (isAnswered(i)) c++;
+        return c;
+      }
+
+      function renderQuestion() {
+        const item = QUESTIONS[current];
+        $("q-counter").textContent = "السؤال " + item.n + " من " + TOTAL;
+        const done = answeredCount();
+        $("answered-count").textContent = "تمت الإجابة عن " + done + " من " + TOTAL;
+        $("progress-fill").style.width = (done / TOTAL * 100) + "%";
+        $("progress-bar").setAttribute("aria-valuenow", done);
+
+        let html = "";
+        html += '<div class="q-tags"><span class="tag tag-type">' + TYPE_LABEL[item.type] + '</span>' +
+                '<span class="tag tag-topic">' + escapeHtml(item.topic) + "</span></div>";
+        html += '<p class="q-text">' + fmt(item.q) + "</p>";
+
+        if (item.type === "essay") {
+          const val = answers[current] ? String(answers[current]) : "";
+          html += '<label class="field-label" for="essay-box">إجابتك</label>' +
+                  '<textarea id="essay-box" placeholder="اكتب إجابتك هنا…">' + escapeHtml(val) + "</textarea>" +
+                  '<p class="essay-note">سؤال مقالي — اكتب إجابتك بكلماتك، وسيتم تقييمها يدويًا.</p>';
+        } else {
+          html += '<div class="options" role="radiogroup" aria-label="الاختيارات">';
+          item.options.forEach((opt, idx) => {
+            const sel = answers[current] === opt ? " selected" : "";
+            html += '<button type="button" class="option' + sel + '" role="radio" aria-checked="' + (sel ? "true" : "false") + '" data-opt="' + idx + '">' +
+                    '<span class="letter">' + LETTERS[idx] + "</span>" +
+                    "<span>" + fmt(opt) + "</span></button>";
+          });
+          html += "</div>";
+        }
+        qcard.innerHTML = html;
+
+        if (item.type === "essay") {
+          const box = $("essay-box");
+          box.addEventListener("input", () => {
+            answers[current] = box.value;
+            refreshMeta();
+          });
+        } else {
+          qcard.querySelectorAll(".option").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              answers[current] = item.options[Number(btn.getAttribute("data-opt"))];
+              renderQuestion();
+            });
+          });
+        }
+
+        $("btn-prev").disabled = current === 0;
+        $("btn-next").textContent = current === TOTAL - 1 ? "السؤال الأخير" : "التالي";
+        $("btn-next").disabled = current === TOTAL - 1;
+        renderGrid();
+      }
+
+      function refreshMeta() {
+        const done = answeredCount();
+        $("answered-count").textContent = "تمت الإجابة عن " + done + " من " + TOTAL;
+        $("progress-fill").style.width = (done / TOTAL * 100) + "%";
+        $("progress-bar").setAttribute("aria-valuenow", done);
+        renderGrid();
+      }
+
+      function renderGrid() {
+        const grid = $("qgrid");
+        let html = "";
+        for (let i = 0; i < TOTAL; i++) {
+          const cls = [];
+          if (isAnswered(i)) cls.push("answered");
+          if (i === current) cls.push("current");
+          html += '<button type="button" class="' + cls.join(" ") + '" data-i="' + i + '" aria-label="السؤال ' + (i + 1) + '">' + (i + 1) + "</button>";
+        }
+        grid.innerHTML = html;
+        grid.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", () => {
+            current = Number(b.getAttribute("data-i"));
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        });
+      }
+
+      function goTo(i) {
+        current = Math.max(0, Math.min(TOTAL - 1, i));
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ---------- Start ----------
+      $("start-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("student-name").value.trim();
+        if (!name) {
+          $("name-error").hidden = false;
+          $("student-name").focus();
+          return;
+        }
+        $("name-error").hidden = true;
+        studentName = name;
+        viewStart.hidden = true;
+        viewQuiz.hidden = false;
+        renderQuestion();
+        window.scrollTo({ top: 0 });
+      });
+      $("student-name").addEventListener("input", () => { $("name-error").hidden = true; });
+
+      // ---------- Navigation ----------
+      $("btn-prev").addEventListener("click", () => goTo(current - 1));
+      $("btn-next").addEventListener("click", () => goTo(current + 1));
+      $("btn-grid").addEventListener("click", () => {
+        const panel = $("grid-panel");
+        panel.hidden = !panel.hidden;
+        $("btn-grid").setAttribute("aria-expanded", String(!panel.hidden));
+        if (!panel.hidden) renderGrid();
+      });
+
+      // ---------- Submit ----------
+      function buildReport() {
+        let score = 0;
+        const graded = QUESTIONS.filter((q) => q.type !== "essay");
+        graded.forEach((q) => {
+          const a = answers[q.n - 1];
+          if (a !== null && a !== undefined && String(a).trim() === q.correct) score++;
+        });
+        const lines = [];
+        lines.push("اختبار حيوان زراعي — بسبوسة");
+        lines.push("");
+        lines.push("الاسم: " + studentName);
+        lines.push("الدرجة (اختيار من متعدد وصح/خطأ): " + score + " من 32");
+        lines.push("");
+        QUESTIONS.forEach((q) => {
+          const raw = answers[q.n - 1];
+          const studentAns = (raw === null || raw === undefined || String(raw).trim() === "") ? "لم يُجب" : String(raw).trim();
+          lines.push("س" + q.n + " (" + TYPE_LABEL[q.type] + "): " + q.q);
+          lines.push("إجابة الطالب: " + studentAns);
+          if (q.type === "essay") {
+            lines.push("(مقالي — يصحح يدويًا)");
+            lines.push("الإجابة النموذجية: " + q.model);
+          } else if (raw !== null && raw !== undefined && String(raw).trim() === q.correct) {
+            lines.push("✓ صح");
+          } else {
+            lines.push("✗ خطأ — الصح: " + q.correct);
+          }
+          lines.push("");
+        });
+        return { score: score, text: lines.join("\n") };
+      }
+
+      function openConfirm() {
+        if (submitting) return;
+        const missing = TOTAL - answeredCount();
+        const warn = $("confirm-warn");
+        if (missing > 0) {
+          warn.hidden = false;
+          warn.textContent = "تنبيه: ما زال هناك " + missing + (missing === 1 ? " سؤال" : " أسئلة") + " بدون إجابة. يمكنك الرجوع لإكمالها أو التسليم الآن على أي حال.";
+          $("btn-confirm-send").textContent = "إرسال على أي حال";
+        } else {
+          warn.hidden = true;
+          $("btn-confirm-send").textContent = "تأكيد التسليم";
+        }
+        $("confirm-overlay").hidden = false;
+      }
+      function closeConfirm() { $("confirm-overlay").hidden = true; }
+
+      async function doSubmit() {
+        if (submitting) return;
+        submitting = true;
+        closeConfirm();
+        $("send-error").hidden = true;
+        const sendBtn = $("btn-submit");
+        const confirmBtn = $("btn-confirm-send");
+        sendBtn.disabled = true;
+        confirmBtn.disabled = true;
+        const originalText = sendBtn.textContent;
+        sendBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> جارٍ الإرسال…';
+
+        const report = buildReport();
+        try {
+          await fetch(FORM_ACTION_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({ [ENTRY_NAME]: studentName, [ENTRY_ANSWERS]: report.text })
+          });
+          viewQuiz.hidden = true;
+          $("done-name").textContent = studentName;
+          viewDone.hidden = false;
+          window.scrollTo({ top: 0 });
+        } catch (err) {
+          submitting = false;
+          sendBtn.disabled = false;
+          confirmBtn.disabled = false;
+          sendBtn.textContent = originalText;
+          $("send-error").hidden = false;
+          $("send-error").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      $("btn-submit").addEventListener("click", openConfirm);
+      $("btn-confirm-back").addEventListener("click", closeConfirm);
+      $("btn-confirm-send").addEventListener("click", doSubmit);
+      $("btn-retry").addEventListener("click", doSubmit);
+      $("confirm-overlay").addEventListener("click", (e) => { if (e.target === $("confirm-overlay")) closeConfirm(); });
+    </script>
+  </body>
+</html>
