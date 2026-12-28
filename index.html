@@ -1,9 +1,72 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>امتحان أمراض — 30 سؤال</title><style>body{font-family:Arial,sans-serif;background:#f4f7f5;margin:0;padding:20px;color:#122}main{max-width:760px;margin:auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 4px 24px #0002}h1{font-size:34px;color:#0b6e4f}p,.q{font-size:24px;line-height:1.8}input{width:100%;font-size:24px;padding:14px;box-sizing:border-box;border:2px solid #0b6e4f;border-radius:10px}button{display:block;width:100%;font-size:24px;padding:16px;margin:12px 0;border:2px solid #0b6e4f;border-radius:12px;background:#fff;cursor:pointer;text-align:right}button.sel{background:#0b6e4f;color:#fff}.nav{background:#0b6e4f;color:#fff;text-align:center}.lec{color:#666;font-size:19px}</style></head><body><main id="app"></main><script>
-const Q=[{"n": 1, "type": "mcq", "lecture": "المحاضرة الثامنة: تعريف المرض النباتي", "q": "المرض النباتي هو...", "options": ["تغيير يطرأ على النمو الطبيعي للنبات لدرجة تسمح بظهور أعراض مرئية", "موت النبات فجأة بدون أعراض", "إصابة النبات بالحشرات فقط", "أي نقص في المحصول بسبب الجفاف فقط"]}, {"n": 2, "type": "mcq", "lecture": "المحاضرة الثامنة: تقسيم الأمراض", "q": "الأمراض الفسيولوجية سببها...", "options": ["عوامل غير حية ويمكن الشفاء منها", "فيروسات فقط", "فطريات إجبارية التطفل", "بكتريا وعائية"]}, {"n": 3, "type": "mcq", "lecture": "المحاضرة الثامنة: الفيروس والفيرويد", "q": "الفرق بين الفيروس والفيرويد أن الفيرويد...", "options": ["ميسيليوم فطري", "بروتين وحمض نووي", "حمض نووي فقط", "خلية كاملة النواة"]}, {"n": 4, "type": "mcq", "lecture": "المحاضرة الثامنة: الأعراض والعلامات", "q": "علامات المرض هي...", "options": ["تغيرات يظهرها النبات فقط", "تراكيب المسبب المرضي نفسه وتعد دليلًا مباشرًا عليه", "اصفرار الأوراق فقط", "تقزم النبات فقط"]}, {"n": 5, "type": "mcq", "lecture": "المحاضرة الثامنة: أعراض موت الخلايا", "q": "اللفحة هي...", "options": ["الجفاف المفاجئ للبراعم والثمار والأوراق", "انتفاخات مرضية خارجية", "سقوط مناطق ميتة تاركة ثقوبًا", "قصر السلاميات وازدحام الأوراق"]}, {"n": 6, "type": "mcq", "lecture": "المحاضرة الثامنة: أعراض الضمور", "q": "التورد ينشأ عن...", "options": ["انسداد الأوعية الخشبية", "إفرازات صمغية", "زيادة حجم الخلايا", "قصر طول السلاميات فيؤدي لازدحام الأوراق"]}, {"n": 7, "type": "mcq", "lecture": "المحاضرة الثامنة: طرق الإصابة", "q": "الاختراق المباشر للأسطح السليمة قاصر على الإصابة بـ...", "options": ["البكتريا فقط", "البكتريا والفيروسات", "الفطريات والنيماتودا", "الفيرويدات فقط"]}, {"n": 8, "type": "mcq", "lecture": "المحاضرة التاسعة: التكاثر اللاجنسي", "q": "أكثر طرق التكاثر اللاجنسي شيوعًا في الفطريات هي التكاثر بـ...", "options": ["الانفلاق", "التبرعم", "الجراثيم", "التفتت"]}, {"n": 9, "type": "mcq", "lecture": "المحاضرة التاسعة: الجراثيم الخارجية", "q": "الجراثيم الكونيدية هي جراثيم...", "options": ["لاجنسية خارجية التكوين", "هدبية مائية فقط", "بيضية سميكة الجدار", "جنسية داخلية التكوين"]}, {"n": 10, "type": "mcq", "lecture": "المحاضرة التاسعة: الجراثيم الهدبية", "q": "الجراثيم الهدبية هي...", "options": ["جراثيم على بازيديوم", "أجسام حجرية", "جراثيم داخل ثمرة أسكية", "كتل بروتوبلازمية عارية مزودة بسوط أو اثنين"]}, {"n": 11, "type": "mcq", "lecture": "المحاضرة التاسعة: الجراثيم الأسكية", "q": "عدد الجراثيم الأسكية في الكيس الأسكي في الحالة النموذجية...", "options": ["16", "4", "8", "2"]}, {"n": 12, "type": "mcq", "lecture": "المحاضرة التاسعة: الطفيل والترمم", "q": "الفطريات إجبارية التطفل...", "options": ["يسهل تنميتها صناعيًا", "لا يمكن تنميتها على بيئات صناعية", "تعيش على مواد عضوية ميتة فقط", "تهاجم النسيج المجروح فقط"]}, {"n": 13, "type": "mcq", "lecture": "المحاضرة التاسعة: الطفيل والترمم", "q": "من أمثلة الفطريات اختيارية التطفل...", "options": ["Rhizoctonia وFusarium", "البياض الدقيقي فقط", "عيش الغراب فقط", "البياض الزغبي والأصداء"]}, {"n": 14, "type": "mcq", "lecture": "المحاضرة التاسعة: الفطريات الحقيقية", "q": "الصفة التي تربط الفطريات الحقيقية هي...", "options": ["نواة بدائية", "انقسام ثنائي", "وجود كلوروفيل", "عدم وجود كلوروفيل"]}, {"n": 15, "type": "mcq", "lecture": "المحاضرة العاشرة: البكتريا", "q": "أغلب البكتريا المسببة للأمراض النباتية...", "options": ["خيطية الشكل كلها", "موجبة لجرام وغير متجرثمة", "سالبة لجرام وغير متجرثمة", "موجبة لجرام ومتجرثمة"]}, {"n": 16, "type": "mcq", "lecture": "المحاضرة العاشرة: التبقع الزاوي", "q": "مسبب مرض التبقع الزاوي في القطن في السودان هو...", "options": ["Phytophthora infestans", "Xanthomonas malvacearum", "Rhizoctonia solani", "Fusarium oxysporum"]}, {"n": 17, "type": "mcq", "lecture": "المحاضرة العاشرة: اللفحة المتأخرة", "q": "يناسب انتشار مرض اللفحة المتأخرة في البطاطس والطماطم الأجواء...", "options": ["الباردة الممطرة", "شديدة الحرارة فقط", "الجافة تمامًا", "الحارة الجافة"]}, {"n": 18, "type": "mcq", "lecture": "المحاضرة العاشرة: حرارة Gibberella zeae", "q": "درجة الحرارة المثلى لإصابة الذرة الشامية بفطر Gibberella zeae هي...", "options": ["28 درجة", "35 درجة", "25 درجة", "16 درجة"]}, {"n": 19, "type": "mcq", "lecture": "المحاضرة العاشرة: الانتشار بالرياح", "q": "من مواصفات الجراثيم الفطرية التي تساعدها على الانتشار بالرياح...", "options": ["وجود أسواط للسباحة", "ثقل الوزن وقلة العدد", "خفة الوزن وكثرة العدد وصغر الحجم وتحمل الجفاف", "كبر الحجم وعدم تحمل الجفاف"]}, {"n": 20, "type": "mcq", "lecture": "المحاضرة العاشرة: الفيروسات المنقولة بالحشرات", "q": "الفيروسات التي تنتقل بيولوجيًا بالحشرات وتحتاج فترة حضانة وتتضاعف داخل الحشرة تعرف بـ...", "options": ["الفيروسات الدورية Circulative", "الفيروسات التكاثرية Propagative", "الفيرويدات", "الجراثيم الكونيدية"]}, {"n": 21, "type": "tf", "lecture": "المحاضرة الثامنة: الأعراض والعلامات", "q": "الميسيليوم والأجسام الحجرية من أمثلة علامات المرض.", "options": ["صح", "غلط"]}, {"n": 22, "type": "tf", "lecture": "المحاضرة الثامنة: الذبول", "q": "نظرية انسداد الأوعية وحدها تفسر الذبول تفسيرًا كاملًا بلا اعتراض.", "options": ["صح", "غلط"]}, {"n": 23, "type": "tf", "lecture": "المحاضرة الثامنة: أعراض التضخم", "q": "أعراض التضخم تنشأ من زيادة انقسام خلايا العائل أو زيادة حجمها.", "options": ["صح", "غلط"]}, {"n": 24, "type": "tf", "lecture": "المحاضرة التاسعة: التكاثر الجنسي", "q": "الطور اللاجنسي في الفطريات هو الطور المتكرر الذي يحدث أضرارًا شديدة بالعائل.", "options": ["صح", "غلط"]}, {"n": 25, "type": "tf", "lecture": "المحاضرة التاسعة: الجراثيم البيضية", "q": "الجرثومة البيضية جرثومة جنسية داخلية التكوين.", "options": ["صح", "غلط"]}, {"n": 26, "type": "tf", "lecture": "المحاضرة التاسعة: الطفيل والترمم", "q": "الفطريات إجبارية الترمم تهاجم النسيج الحي السليم دائمًا.", "options": ["صح", "غلط"]}, {"n": 27, "type": "tf", "lecture": "المحاضرة العاشرة: المجال الجذري", "q": "يعرف المجال الجذري بأنه المنطقة من التربة المحيطة بجذور النباتات في حدود بضعة ملليمترات.", "options": ["صح", "غلط"]}, {"n": 28, "type": "tf", "lecture": "المحاضرة العاشرة: التسميد", "q": "الإفراط في التسميد الأزوتي يزيد الإصابة باللفحة المتأخرة وأصداء القمح.", "options": ["صح", "غلط"]}, {"n": 29, "type": "tf", "lecture": "المحاضرة العاشرة: الرطوبة", "q": "الجراثيم الكونيدية للبياض الدقيقي تحتاج الماء الحر لكي تنبت.", "options": ["صح", "غلط"]}, {"n": 30, "type": "tf", "lecture": "المحاضرة العاشرة: المقاومة غير المباشرة", "q": "الطرق غير المباشرة في مقاومة أمراض النبات الغرض منها الوقاية ومنع دخول المسبب المرضي لمناطق جديدة.", "options": ["صح", "غلط"]}];const L=["أ","ب","ج","د"];let name="",i=0;const A=new Array(Q.length).fill(null);const app=document.getElementById('app');
-function start(){app.innerHTML=`<h1>امتحان أمراض — 30 سؤال</h1><p>20 اختر + 10 صح وغلط</p><p>سؤال واحد في الشاشة. اكتب اسمك الأول وبعدين ابدأ.</p><input id="nm" placeholder="اكتب اسمك هنا"><button class="nav" onclick="begin()">ابدأ الامتحان</button>`}
-function begin(){name=document.getElementById('nm').value.trim();if(!name){alert('اكتب اسمك الأول');return}i=0;show()}
-function show(){const q=Q[i];app.innerHTML=`<p class="lec">يخص ${q.lecture}</p><p>سؤال ${i+1} من 30 — ${q.type=='mcq'?'اختر':'صح وغلط'}</p><p class="q">${q.q}</p>`+q.options.map((o,j)=>`<button class="${A[i]==j?'sel':''}" onclick="pick(${j})">${L[j]}) ${o}</button>`).join('')+(i>0?`<button class="nav" onclick="i--;show()">السابق</button>`:'')+(i<29?`<button class="nav" onclick="i++;show()">التالي</button>`:`<button class="nav" onclick="submit()">تسليم الامتحان</button>`)}
-function pick(j){A[i]=j;show()}
-function submit(){const blank=A.map((a,j)=>a===null?j+1:null).filter(x=>x);if(blank.length&&!confirm('فيه أسئلة فاضية: '+blank.join('، ')+'\nتسلم برضه؟'))return;const lines=['امتحان أمراض','الاسم: '+name,...Q.map((q,j)=>`${j+1}. ${A[j]===null?'فاضي':L[A[j]]+') '+q.options[A[j]]}`)];const fd=new FormData();fd.append('entry.43538187',name);fd.append('entry.1999581325',lines.join('\n'));fetch('https://docs.google.com/forms/d/e/1FAIpQLSdEp6D1jJRSDwll7p2q9tdowu2rB3BokSP7qZF1bIZAKq893g/formResponse',{method:'POST',mode:'no-cors',body:fd});app.innerHTML='<h1>تم استلام إجاباتك بنجاح</h1>'}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>امتحان أمراض زي الامتحانات — 20 درجة</title>
+<style>
+body{font-family:sans-serif;background:#f7f7f2;margin:0;padding:20px;color:#222}
+.card{max-width:760px;margin:30px auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+h1{font-size:32px;text-align:center} .sub{text-align:center;font-size:22px;color:#444}
+.lec{color:#666;font-size:20px} .sec{color:#0a6b3a;font-size:22px;font-weight:bold}
+.q{font-size:28px;line-height:1.7;margin:18px 0}
+button.opt{display:block;width:100%;font-size:26px;padding:18px;margin:12px 0;border:2px solid #bbb;border-radius:12px;background:#fff;cursor:pointer;text-align:right}
+button.opt.sel{border-color:#0a6b3a;background:#e8f6ee}
+textarea{width:100%;font-size:24px;min-height:180px;border:2px solid #bbb;border-radius:12px;padding:14px;box-sizing:border-box}
+input[type=text]{width:100%;font-size:26px;padding:16px;border:2px solid #bbb;border-radius:12px;box-sizing:border-box}
+.nav{display:flex;gap:12px;margin-top:22px}
+.nav button{flex:1;font-size:24px;padding:16px;border:none;border-radius:12px;background:#0a6b3a;color:#fff;cursor:pointer}
+.nav button.alt{background:#ddd;color:#222}
+.prog{text-align:center;color:#666;font-size:20px}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+const QS=[{"section": "(أ) صح وغلط — 5 درجات", "lecture": "المحاضرة الثامنة: الأعراض والعلامات", "type": "tf", "q": "أعراض المرض هي تراكيب المسبب المرضي نفسه، وتعد دليلًا مباشرًا على المسبب بخلاف علامات المرض.", "options": ["صح", "غلط"]}, {"section": "(أ) صح وغلط — 5 درجات", "lecture": "المحاضرة التاسعة: التكاثر الجنسي واللاجنسي", "type": "tf", "q": "يحدث التكاثر الجنسي في الفطريات مرة واحدة في الموسم، بينما يتكرر التكاثر اللاجنسي عدة مرات.", "options": ["صح", "غلط"]}, {"section": "(أ) صح وغلط — 5 درجات", "lecture": "المحاضرة العاشرة: تغذية العائل", "type": "tf", "q": "الإفراط في التسميد الآزوتي يزيد الإصابة بمرض اللفحة المتأخرة في البطاطس والطماطم.", "options": ["صح", "غلط"]}, {"section": "(أ) صح وغلط — 5 درجات", "lecture": "المحاضرة العاشرة: أعراض الفيروسات", "type": "tf", "q": "يعد التقزم والموزايك (التبرقش) من الأعراض المميزة لمسببات أمراض النبات البكتيرية.", "options": ["صح", "غلط"]}, {"section": "(أ) صح وغلط — 5 درجات", "lecture": "المحاضرة التاسعة: الطفيل والترمم", "type": "tf", "q": "الفطريات إجبارية التطفل لا يمكن تنميتها على البيئات الصناعية.", "options": ["صح", "غلط"]}, {"section": "(ب) اختر — 5 درجات", "lecture": "المحاضرة العاشرة: الرطوبة والتبقع الزاوي", "type": "mcq", "q": "مسبب مرض التبقع الزاوي في القطن هو الميكروب:", "options": ["Phytophthora infestans", "Xanthomonas malvacearum", "Rhizoctonia solani"]}, {"section": "(ب) اختر — 5 درجات", "lecture": "المحاضرة التاسعة: التكاثر اللاجنسي", "type": "mcq", "q": "أكثر طرق التكاثر اللاجنسي شيوعًا في الفطريات هي طريقة التكاثر بـ:", "options": ["الانفلاق", "التجزئة", "الجراثيم"]}, {"section": "(ب) اختر — 5 درجات", "lecture": "المحاضرة العاشرة: البكتريا", "type": "mcq", "q": "أغلب البكتريا المسببة للأمراض النباتية:", "options": ["موجبة لجرام وغير متجرثمة", "سالبة لجرام وغير متجرثمة", "موجبة لجرام ومتجرثمة"]}, {"section": "(ب) اختر — 5 درجات", "lecture": "المحاضرة التاسعة: الجراثيم الخارجية", "type": "mcq", "q": "هي جراثيم لاجنسية خارجية التكوين في الفطريات:", "options": ["الجراثيم الهدبية", "الجراثيم الإسبورانجية", "الجراثيم الكونيدية"]}, {"section": "(ب) اختر — 5 درجات", "lecture": "المحاضرة العاشرة: الحرارة واللفحة المتأخرة", "type": "mcq", "q": "يناسب انتشار مرض اللفحة المتأخرة في الطماطم والبطاطس الأجواء:", "options": ["الباردة الممطرة", "الحارة الجافة", "الحارة الرطبة"]}, {"section": "(ج) اكتب باختصار — 10 درجات", "lecture": "المحاضرة العاشرة: الحجر الزراعي", "type": "essay", "q": "اكتب باختصار عن: الحجر الزراعي الدولي ونوعيه.", "options": []}, {"section": "(ج) اكتب باختصار — 10 درجات", "lecture": "المحاضرة الثامنة: الأعراض والعلامات", "type": "essay", "q": "بما تفسر باختصار: تعتبر علامات المرض دليلًا مباشرًا على المسبب المرضي بخلاف أعراض المرض.", "options": []}, {"section": "(ج) اكتب باختصار — 10 درجات", "lecture": "المحاضرة التاسعة: الطفيل والترمم", "type": "essay", "q": "تتنوع الفطريات من حيث التطفل والترمم إلى عدة أنواع، اذكرها مع مثال لكل نوع.", "options": []}, {"section": "(ج) اكتب باختصار — 10 درجات", "lecture": "المحاضرة العاشرة: أثر الحرارة", "type": "essay", "q": "بما تفسر باختصار: تختلف درجة الحرارة المثلى لنمو المسبب المرضي في المعمل على البيئات الصناعية عن درجة الحرارة المثلى للإصابة بالمرض في الحقل، مع ذكر مثال.", "options": []}];
+let name="", idx=-1, ans=new Array(QS.length).fill("");
+const app=document.getElementById('app');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function start(){
+ app.innerHTML='<h1>امتحان أمراض زي الامتحانات — 20 درجة</h1><p class="sub">(أ) صح وغلط 5 درجات + (ب) اختر 5 درجات + (ج) اكتب باختصار 10 درجات</p><p class="sub">سؤال واحد في الشاشة. اكتب اسمك الأول وبعدين ابدأ.</p><input type="text" id="nm" placeholder="اكتب اسمك هنا"><div class="nav"><button onclick="begin()">ابدأ الامتحان</button></div>';
+}
+function begin(){name=document.getElementById('nm').value.trim(); if(!name){alert('اكتب اسمك الأول');return;} idx=0; show();}
+function show(){
+ const q=QS[idx];
+ let body='';
+ if(q.type==='essay'){
+   body='<textarea id="essay" placeholder="اكتب إجابتك هنا باختصار">'+esc(ans[idx])+'</textarea>';
+ } else {
+   const letters=['أ','ب','ج','د'];
+   body=q.options.map((o,i)=>'<button class="opt'+(ans[idx]===o?' sel':'')+'" onclick="pick('+i+')">'+(q.type==='mcq'?letters[i]+'- ':'')+esc(o)+'</button>').join('');
+ }
+ app.innerHTML='<p class="prog">سؤال '+(idx+1)+' من '+QS.length+'</p><p class="sec">'+esc(q.section)+'</p><p class="lec">يخص '+esc(q.lecture)+'</p><div class="q">'+esc(q.q)+'</div>'+body+
+ '<div class="nav">'+(idx>0?'<button class="alt" onclick="move(-1)">السابق</button>':'')+
+ (idx<QS.length-1?'<button onclick="move(1)">التالي</button>':'<button onclick="submitExam()">تسليم الامتحان</button>')+'</div>';
+}
+function saveEssay(){const t=document.getElementById('essay'); if(t) ans[idx]=t.value;}
+function pick(i){ans[idx]=QS[idx].options[i]; show();}
+function move(d){saveEssay(); idx+=d; show();}
+function submitExam(){
+ saveEssay();
+ const blanks=ans.map((a,i)=>a.trim()?'':i+1).filter(Boolean);
+ if(blanks.length && !confirm('فيه أسئلة فاضية: '+blanks.join('، ')+'. تسلم كده؟')) return;
+ const letters=['أ','ب','ج','د'];
+ let lines=['امتحان أمراض زي الامتحانات','الاسم: '+name,''];
+ let sec='';
+ QS.forEach((q,i)=>{
+   if(q.section!==sec){sec=q.section; lines.push(sec);}
+   let a=ans[i].trim()||'(فاضي)';
+   if(q.type==='mcq' && ans[i]) a=letters[q.options.indexOf(ans[i])]+') '+ans[i];
+   lines.push((i+1)+'. '+a);
+ });
+ const fd=new FormData();
+ fd.append('entry.43538187',name);
+ fd.append('entry.1999581325',lines.join('\n'));
+ fetch('https://docs.google.com/forms/d/e/1FAIpQLSdEp6D1jJRSDwll7p2q9tdowu2rB3BokSP7qZF1bIZAKq893g/formResponse',{method:'POST',mode:'no-cors',body:fd})
+ .finally(()=>{app.innerHTML='<h1>تم استلام إجاباتك بنجاح</h1>';});
+}
 start();
-</script></body></html>
+</script>
+</body>
+</html>
