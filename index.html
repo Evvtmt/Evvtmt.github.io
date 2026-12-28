@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>امتحان أمراض زي الامتحانات — 30 سؤال</title>
+<title>امتحان أمراض — 30 سؤال</title>
 <style>
 body{font-family:sans-serif;background:#f7f7f2;margin:0;padding:20px;color:#222}
 .card{max-width:760px;margin:30px auto;background:#fff;border-radius:16px;padding:28px;box-shadow:0 2px 14px rgba(0,0,0,.12)}
@@ -28,7 +28,7 @@ let name="", idx=-1, ans=new Array(QS.length).fill("");
 const app=document.getElementById('app');
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function start(){
- app.innerHTML='<h1>امتحان أمراض زي الامتحانات — 30 سؤال</h1><p class="sub">30 سؤال: (أ) صح وغلط 8 + (ب) اختر 7 + (ج) اكتب باختصار 15 — الدرجة من 30</p><p class="sub">سؤال واحد في الشاشة. اكتب اسمك الأول وبعدين ابدأ.</p><input type="text" id="nm" placeholder="اكتب اسمك هنا"><div class="nav"><button onclick="begin()">ابدأ الامتحان</button></div>';
+ app.innerHTML='<h1>امتحان أمراض — 30 سؤال</h1><p class="sub">30 سؤال: (أ) صح وغلط 8 + (ب) اختر 7 + (ج) اكتب باختصار 15 — الدرجة من 30</p><p class="sub">سؤال واحد في الشاشة. اكتب اسمك الأول وبعدين ابدأ.</p><input type="text" id="nm" placeholder="اكتب اسمك هنا"><div class="nav"><button onclick="begin()">ابدأ الامتحان</button></div>';
 }
 function begin(){name=document.getElementById('nm').value.trim(); if(!name){alert('اكتب اسمك الأول');return;} idx=0; show();}
 function show(){
@@ -52,7 +52,7 @@ function submitExam(){
  const blanks=ans.map((a,i)=>a.trim()?'':i+1).filter(Boolean);
  if(blanks.length && !confirm('فيه أسئلة فاضية: '+blanks.join('، ')+'. تسلم كده؟')) return;
  const letters=['أ','ب','ج','د'];
- let lines=['امتحان أمراض زي الامتحانات','الاسم: '+name,''];
+ let lines=['امتحان أمراض','الاسم: '+name,''];
  let sec='';
  QS.forEach((q,i)=>{
    if(q.section!==sec){sec=q.section; lines.push(sec);}
